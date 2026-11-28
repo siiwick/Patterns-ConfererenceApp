@@ -30,10 +30,10 @@ public class RegistrationsController {
         if(conferences!=null){
             ObservableList<Conference> tableItems=FXCollections.observableArrayList(conferences);
             registrationTable.setItems(tableItems);
-            TableColumn<Conference,Integer> idColumn=new TableColumn<>("ID");
+            TableColumn<Conference,Integer> idColumn=new TableColumn<>("%column.id");
             idColumn.setMinWidth(50);
             idColumn.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
-            TableColumn<Conference,String> titleColumn=new TableColumn<>("Title");
+            TableColumn<Conference,String> titleColumn=new TableColumn<>("%column.title");
             titleColumn.setMinWidth(200);
             titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
             registrationTable.getColumns().addAll(idColumn,titleColumn);

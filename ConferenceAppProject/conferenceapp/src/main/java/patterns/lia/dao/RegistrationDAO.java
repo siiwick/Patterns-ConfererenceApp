@@ -94,7 +94,7 @@ public class RegistrationDAO {
         String getRegistered="""
                                 SELECT * FROM conferences
                                 WHERE conference_id IN (
-                                        SELECT conference_id FROM registrations WHERE user_id=?)""";
+                                        SELECT conference_id FROM registrations WHERE user_id=? AND status='CONFIRMED')""";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getRegistered)) {
             List<Conference> conferencesRegistered=new ArrayList<>();
             statement.setLong(1,user.getId());
@@ -108,12 +108,30 @@ public class RegistrationDAO {
             return null;
         }
     }
+    public List<Conference> getConferencesWaitlisted(User user){
+        String getWaitlisted="""
+                                SELECT * FROM conferences
+                                WHERE conference_id IN (
+                                        SELECT conference_id FROM registrations WHERE user_id=? AND status='WAITLISTED')""";
+        try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getWaitlisted)) {
+            List<Conference> conferencesRegistered=new ArrayList<>();
+            statement.setLong(1,user.getId());
+            ResultSet results=statement.executeQuery();
+            while(results.next()){
+                conferencesRegistered.add(new Conference(results.getInt("conference_id"),results.getString("title"),results.getInt("capacity"),DateTimeUtil.parse(results.getString("start_datetime")),DateTimeUtil.parse(results.getString("end_datetime")),results.getString("venue")));
+            }
+            return conferencesRegistered;
+        }catch (SQLException e) {
+            DBLogger.log("Failed to get registered users: " + e);
+            return null;
+        }
+    }
     public List<Conference> getConferencesNotRegistered(User user){
-        String getRegistered="""
+        String getUnRegistered="""
                                 SELECT * FROM conferences
                                 WHERE conference_id NOT IN (
                                         SELECT conference_id FROM registrations WHERE user_id=?)""";
-        try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getRegistered)) {
+        try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getUnRegistered)) {
             List<Conference> conferencesRegistered=new ArrayList<>();
             statement.setLong(1,user.getId());
             ResultSet results=statement.executeQuery();

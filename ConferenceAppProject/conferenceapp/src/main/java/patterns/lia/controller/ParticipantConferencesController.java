@@ -1,6 +1,7 @@
 package patterns.lia.controller;
 
 import java.util.List;
+import java.util.ResourceBundle;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -22,6 +23,8 @@ public class ParticipantConferencesController{
     public TableView<Conference> conferencesTable;
     @FXML 
     public Label feedbackLabel;
+    @FXML
+    private ResourceBundle resources;
     @FXML 
     private void initialize(){
         System.out.println(DatabaseManager.getDefault().getUrl());
@@ -30,14 +33,14 @@ public class ParticipantConferencesController{
         if(conferences!=null){
             ObservableList<Conference> tableItems=FXCollections.observableArrayList(conferences);
             conferencesTable.setItems(tableItems);
-            TableColumn<Conference,Integer> idColumn=new TableColumn<>("ID");
+            TableColumn<Conference,Integer> idColumn=new TableColumn<>(resources.getString("column.id"));
             idColumn.setMinWidth(50);
             idColumn.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
-            TableColumn<Conference,String> titleColumn=new TableColumn<>("Title");
+            TableColumn<Conference,String> titleColumn=new TableColumn<>(resources.getString("column.title"));
             titleColumn.setMinWidth(200);
             titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
             conferencesTable.getColumns().addAll(idColumn,titleColumn);
         }
-        else feedbackLabel.setText("Error retrieving items from database");
+        else feedbackLabel.setText("");
     }
 }
