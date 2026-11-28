@@ -93,6 +93,11 @@
                   </VBox>
             </content>
           </Tab>
+          <Tab text="%admin.tab.profile">
+            <content>
+              <fx:include fx:id="profile" source="/profile.fxml" />
+            </content>
+          </Tab>
         </tabs>
       </TabPane>
    </center>

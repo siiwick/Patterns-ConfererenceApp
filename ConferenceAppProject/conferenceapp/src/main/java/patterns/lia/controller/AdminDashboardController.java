@@ -63,6 +63,9 @@ public class AdminDashboardController implements LanguageListener {
     @FXML
     private Label feedbackLabel;
 
+    @FXML
+    private ProfileController profileController;
+
     private final LanguageManager lang = LanguageManager.get();
     private final ReportService reportService = new ReportService(DatabaseManager.getDefault());
 
@@ -80,6 +83,8 @@ public class AdminDashboardController implements LanguageListener {
         reportList.getSelectionModel().selectedIndexProperty().addListener((obs, oldIndex, newIndex) -> showReport(newIndex.intValue()));
 
         reportTable.setPlaceholder(new Label(lang.get("reports.details.placeholder")));
+
+        profileController.setOnProfileSaved(updated -> usernameLabel.setText(updated.getFullName()));
 
         lang.addListener(this);
     }
@@ -195,7 +200,7 @@ public class AdminDashboardController implements LanguageListener {
         lang.toggle();
     }
 
-    //Observer: reload the dashboard in the new language, keeping the tab, report and selection
+    //Observer: reload the dashboard in the new language, keeping the tab, report, selection and unsaved profile edits
     @Override
     public void onLanguageChanged(ResourceBundle bundle) {
         lang.removeListener(this);
@@ -204,6 +209,7 @@ public class AdminDashboardController implements LanguageListener {
             Parent root = loader.load();
             AdminDashboardController newController = loader.getController();
             newController.tabPane.getSelectionModel().select(tabPane.getSelectionModel().getSelectedIndex());
+            newController.profileController.copyFrom(profileController);
 
             int selectedReport = reportList.getSelectionModel().getSelectedIndex();
             if (selectedReport >= 0) {

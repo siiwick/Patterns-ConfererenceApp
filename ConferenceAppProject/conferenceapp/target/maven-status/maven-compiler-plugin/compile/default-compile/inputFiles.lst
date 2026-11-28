@@ -1,8 +1,13 @@
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\App.java
+C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\AdminConferencesController.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\AdminDashboardController.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\CreateAccountController.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\LoginController.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\PartDashboardController.java
+C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\ParticipantConferencesController.java
+C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\ProfileController.java
+C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\RegistrationsController.java
+C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\controller\WaitlistsController.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\dao\ConferenceDAO.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\dao\CredentialsDao.java
 C:\Users\Julien P-H\Documents\GitHub\Patterns-ConfererenceApp\ConferenceAppProject\conferenceapp\src\main\java\patterns\lia\dao\RegistrationDAO.java
