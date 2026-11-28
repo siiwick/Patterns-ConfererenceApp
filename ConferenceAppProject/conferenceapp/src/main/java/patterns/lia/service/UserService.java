@@ -35,16 +35,7 @@ public class UserService {
         User current = requireLoggedIn();
         String name = fullName == null ? "" : fullName.trim();
         String mail = email == null ? "" : email.trim();
-
-        if (name.isEmpty() || mail.isEmpty()) {
-            throw new ValidationException("validation.required");
-        }
-        if (age == null || age < MIN_AGE || age > MAX_AGE) {
-            throw new ValidationException("validation.age.range", MIN_AGE, MAX_AGE);
-        }
-        if (!mail.matches(EMAIL_PATTERN)) {
-            throw new ValidationException("validation.email.invalid");
-        }
+        validateDetails(name, mail, age);
 
         User changed = new User(current.getId(), name, mail, age, current.getRole(), current.getCreatedAt());
         users.update(changed);
@@ -62,14 +53,35 @@ public class UserService {
         if (!PasswordHasher.verify(currentPassword, credentials.findPasswordHash(current.getId()))) {
             throw new ValidationException("validation.password.current");
         }
-        if (newPassword.length() < MIN_PASSWORD_LENGTH) {
-            throw new ValidationException("validation.password.short", MIN_PASSWORD_LENGTH);
-        }
-        if (!newPassword.equals(confirmPassword)) {
-            throw new ValidationException("validation.password.mismatch");
-        }
+        validateNewPassword(newPassword, confirmPassword);
 
         credentials.updatePasswordHash(current.getId(), PasswordHasher.hash(newPassword));
+    }
+
+    //rules for a user's name, email and age, shared by sign-up and the profile tab
+    static void validateDetails(String fullName, String email, Integer age) {
+        if (isBlank(fullName) || isBlank(email)) {
+            throw new ValidationException("validation.required");
+        }
+        if (age == null || age < MIN_AGE || age > MAX_AGE) {
+            throw new ValidationException("validation.age.range", MIN_AGE, MAX_AGE);
+        }
+        if (!email.trim().matches(EMAIL_PATTERN)) {
+            throw new ValidationException("validation.email.invalid");
+        }
+    }
+
+    //rules for a new password, shared by sign-up and the profile tab
+    static void validateNewPassword(String password, String confirmPassword) {
+        if (isEmpty(password)) {
+            throw new ValidationException("validation.required");
+        }
+        if (password.length() < MIN_PASSWORD_LENGTH) {
+            throw new ValidationException("validation.password.short", MIN_PASSWORD_LENGTH);
+        }
+        if (!password.equals(confirmPassword)) {
+            throw new ValidationException("validation.password.mismatch");
+        }
     }
 
     private static User requireLoggedIn() {
@@ -80,7 +92,11 @@ public class UserService {
         return current;
     }
 
-    private static boolean isEmpty(String value) {
+    static boolean isEmpty(String value) {
         return value == null || value.isEmpty();
+    }
+
+    static boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 }

@@ -18,17 +18,15 @@ import javafx.stage.Stage;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.exceptions.DataAccessException;
 import patterns.lia.exceptions.DuplicateEmailException;
+import patterns.lia.exceptions.ValidationException;
 import patterns.lia.model.User;
 import patterns.lia.service.AuthService;
+import patterns.lia.service.UserService;
 import patterns.lia.utilities.LanguageListener;
 import patterns.lia.utilities.LanguageManager;
 import patterns.lia.utilities.UserSession;
 
 public class CreateAccountController implements LanguageListener {
-
-    private static final int MIN_AGE = 16;
-    private static final int MAX_AGE = 120;
-    private static final int MIN_PASSWORD_LENGTH = 6;
 
     @FXML
     private TextField firstNameField;
@@ -57,44 +55,22 @@ public class CreateAccountController implements LanguageListener {
     @FXML
     private void initialize() {
         lang.addListener(this);
-        ageSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(MIN_AGE, MAX_AGE, 18));
+        ageSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(UserService.MIN_AGE, UserService.MAX_AGE, 18));
         clearError();
     }
 
     @FXML
     public void createAccount() throws IOException {
-        String firstName = firstNameField.getText().trim();
-        String lastName = lastNameField.getText().trim();
-        String email = emailField.getText().trim();
-        String password = passwordField.getText();
-        String confirmPassword = confirmPasswordField.getText();
-        Integer age = readAge();
-
-        if (firstName.isEmpty() || lastName.isEmpty() || email.isEmpty() || password.isEmpty()) {
-            showError(lang.get("validation.required"));
-            return;
-        }
-        if (age == null) {
-            showError(lang.format("validation.age.range", MIN_AGE, MAX_AGE));
-            return;
-        }
-        if (!email.matches("[^@\\s]+@[^@\\s]+\\.[^@\\s]+")) {
-            showError(lang.get("validation.email.invalid"));
-            return;
-        }
-        if (password.length() < MIN_PASSWORD_LENGTH) {
-            showError(lang.format("validation.password.short", MIN_PASSWORD_LENGTH));
-            return;
-        }
-        if (!password.equals(confirmPassword)) {
-            confirmPasswordField.clear();
-            showError(lang.get("validation.password.mismatch"));
-            return;
-        }
-
+        //rules are checked in AuthService
         User user;
         try {
-            user = authService.register(firstName + " " + lastName, email, age, password);
+            user = authService.register(firstNameField.getText(), lastNameField.getText(), emailField.getText(), readAge(), passwordField.getText(), confirmPasswordField.getText());
+        } catch (ValidationException e) {
+            if (e.getMessage().equals("validation.password.mismatch")) {
+                confirmPasswordField.clear();
+            }
+            showError(message(e));
+            return;
         } catch (DuplicateEmailException | DataAccessException e) {
             showError(lang.get(e.getMessage()));
             return;
@@ -160,11 +136,14 @@ public class CreateAccountController implements LanguageListener {
 
     private Integer readAge() {
         try {
-            int age = Integer.parseInt(ageSpinner.getEditor().getText().trim());
-            return (age >= MIN_AGE && age <= MAX_AGE) ? age : null;
+            return Integer.parseInt(ageSpinner.getEditor().getText().trim());
         } catch (NumberFormatException e) {
             return null;
         }
+    }
+
+    private String message(ValidationException e) {
+        return e.getArgs().length == 0 ? lang.get(e.getMessage()) : lang.format(e.getMessage(), e.getArgs());
     }
 
     private void showError(String message) {
