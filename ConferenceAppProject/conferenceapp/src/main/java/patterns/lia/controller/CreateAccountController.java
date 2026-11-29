@@ -69,7 +69,7 @@ public class CreateAccountController implements LanguageListener {
             if (e.getMessage().equals("validation.password.mismatch")) {
                 confirmPasswordField.clear();
             }
-            showError(message(e));
+            showError(lang.message(e.getMessage(), e.getArgs()));
             return;
         } catch (DuplicateEmailException | DataAccessException e) {
             showError(lang.get(e.getMessage()));
@@ -140,10 +140,6 @@ public class CreateAccountController implements LanguageListener {
         } catch (NumberFormatException e) {
             return null;
         }
-    }
-
-    private String message(ValidationException e) {
-        return e.getArgs().length == 0 ? lang.get(e.getMessage()) : lang.format(e.getMessage(), e.getArgs());
     }
 
     private void showError(String message) {

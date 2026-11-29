@@ -28,14 +28,77 @@ public final class DatabaseInitializer {
     public static final String ADMIN_NAME = "Liam Smith";
     public static final String ADMIN_EMAIL = "liamsmith@conference.com";
     public static final int ADMIN_AGE = 56;
-    public static final String ADMIN_PASSWORD = "admin";
+    public static final String ADMIN_PASSWORD = "1234";
 
-    //Creates the database only if the schema does not exist yet.
+    //every demo participant logs in with this password
+    public static final String DEMO_PASSWORD = "1234";
+
+    //Creates the database only if the schema does not exist yet, and fills a new one with demo data.
     public static void initializeIfMissing(DatabaseManager db) {
         if (!tableExists(db, "users")) {
             reset(db);
+            seedDemoData(db);
         }
         ensureDefaultAdmin(db);
+    }
+
+    //demo participants, conferences and registrations
+    public static void seedDemoData(DatabaseManager db) {
+        UserDao users = new UserDao(db);
+        long john = users.create(new User("John Doe", "johndoe@gmail.com", 22, Role.PARTICIPANT), PasswordHasher.hash(DEMO_PASSWORD)).getId();
+        long jane = users.create(new User("Jane Doe", "jane@gmail.com", 34, Role.PARTICIPANT), PasswordHasher.hash(DEMO_PASSWORD)).getId();
+        long mike = users.create(new User("Mike Tremblay", "miketremblay@icloud.com", 40, Role.PARTICIPANT), PasswordHasher.hash(DEMO_PASSWORD)).getId();
+        long sara = users.create(new User("Sara Jackson", "sarajackson@gmail.com", 19, Role.PARTICIPANT), PasswordHasher.hash(DEMO_PASSWORD)).getId();
+
+        try (Connection connection = db.getConnection()) {
+            long generic = insertConference(connection, "Generic Conference", 1000, "2026-11-11T10:20:30", "2026-11-13T17:20:30", "Conference Venue");
+            long tiny = insertConference(connection, "Tiny Conference", 2, "2027-01-08T08:20:30", "2027-01-10T17:00:00", "Tiny Conference Venue");
+
+            insertConference(connection, "Empty Conference", 50, "2027-03-15T09:00:00", "2027-03-15T17:00:00", null);
+
+            insertRegistration(connection, john, generic, null);
+            insertRegistration(connection, mike, generic, null);
+            insertRegistration(connection, john, tiny, null);
+            insertRegistration(connection, sara, tiny, null);
+
+            insertRegistration(connection, jane, tiny, 1);
+            insertRegistration(connection, mike, tiny, 2);
+        } catch (SQLException e) {
+            LOG.log(Level.SEVERE, "Failed to add demo data", e);
+            throw new DataAccessException(e);
+        }
+        LOG.info("Added demo data");
+    }
+
+    private static long insertConference(Connection connection, String title, int capacity, String start, String end, String venue) throws SQLException {
+        String sql = "INSERT INTO conferences (title, capacity, start_datetime, end_datetime, venue) VALUES (?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, title);
+            ps.setInt(2, capacity);
+            ps.setString(3, start);
+            ps.setString(4, end);
+            ps.setString(5, venue);
+            ps.executeUpdate();
+            try (ResultSet keys = ps.getGeneratedKeys()) {
+                keys.next();
+                return keys.getLong(1);
+            }
+        }
+    }
+
+    private static void insertRegistration(Connection connection, long userId, long conferenceId, Integer waitlistPosition) throws SQLException {
+        String sql = "INSERT INTO registrations (user_id, conference_id, status, waitlist_position) VALUES (?, ?, ?, ?)";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setLong(1, userId);
+            ps.setLong(2, conferenceId);
+            ps.setString(3, waitlistPosition == null ? "CONFIRMED" : "WAITLISTED");
+            if (waitlistPosition == null) {
+                ps.setNull(4, java.sql.Types.INTEGER);
+            } else {
+                ps.setInt(4, waitlistPosition);
+            }
+            ps.executeUpdate();
+        }
     }
 
     //adds the predefined administrator if that account is not in the database yet

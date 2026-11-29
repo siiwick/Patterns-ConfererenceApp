@@ -151,10 +151,17 @@ public class AdminDashboardController implements LanguageListener {
     //builds one column per header; each row is a list of cells
     private void showTable(ReportTable table) {
         reportTable.getColumns().clear();
-        for (int i = 0; i < table.getColumns().size(); i++) {
+        int columnCount = table.getColumns().size();
+        for (int i = 0; i < columnCount; i++) {
             int column = i;
             TableColumn<List<String>, String> tableColumn = new TableColumn<>(table.getColumns().get(i));
             tableColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().get(column)));
+            //every column gets an equal share of the table width (minus room for the vertical scroll bar),
+            //and keeps it when the window is resized
+            tableColumn.prefWidthProperty().bind(reportTable.widthProperty().subtract(20).divide(columnCount));
+            tableColumn.setMinWidth(70);
+            //the width is bound, so dragging a header edge must be turned off
+            tableColumn.setResizable(false);
             reportTable.getColumns().add(tableColumn);
         }
         reportTable.setPlaceholder(new Label(lang.get("reports.empty")));

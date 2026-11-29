@@ -88,7 +88,7 @@ public class ProfileController {
             showFeedback(profileFeedbackLabel, lang.get("profile.saved"), false);
             onProfileSaved.accept(updated);
         } catch (ValidationException e) {
-            showFeedback(profileFeedbackLabel, message(e), true);
+            showFeedback(profileFeedbackLabel, lang.message(e.getMessage(), e.getArgs()), true);
         } catch (DuplicateEmailException | DataAccessException | AccessDeniedException e) {
             showFeedback(profileFeedbackLabel, lang.get(e.getMessage()), true);
         }
@@ -103,7 +103,7 @@ public class ProfileController {
             confirmPasswordField.clear();
             showFeedback(passwordFeedbackLabel, lang.get("profile.password.changed"), false);
         } catch (ValidationException e) {
-            showFeedback(passwordFeedbackLabel, message(e), true);
+            showFeedback(passwordFeedbackLabel, lang.message(e.getMessage(), e.getArgs()), true);
         } catch (DataAccessException | AccessDeniedException e) {
             showFeedback(passwordFeedbackLabel, lang.get(e.getMessage()), true);
         }
@@ -115,10 +115,6 @@ public class ProfileController {
         } catch (NumberFormatException e) {
             return null;
         }
-    }
-
-    private String message(ValidationException e) {
-        return e.getArgs().length == 0 ? lang.get(e.getMessage()) : lang.format(e.getMessage(), e.getArgs());
     }
 
     private void showFeedback(Label label, String text, boolean error) {
