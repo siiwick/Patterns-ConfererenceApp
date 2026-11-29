@@ -25,17 +25,17 @@ public class AuthService {
         this.credentials = credentials;
     }
 
-    //returns the user if the email and password match, otherwise null
+    //returns the user if the email and password match
+    //throws ValidationException if a field is empty or the email/password is wrong
     public User login(String email, String password) {
-        if (email == null || email.isBlank() || password == null || password.isEmpty()) {
-            return null;
+        if (UserService.isBlank(email) || UserService.isEmpty(password)) {
+            throw new ValidationException("validation.login.empty");
         }
         User user = users.findByEmail(email.trim());
-        if (user == null) {
-            return null;
+        if (user == null || !PasswordHasher.verify(password, credentials.findPasswordHash(user.getId()))) {
+            throw new ValidationException("validation.login.invalid");
         }
-        String storedHash = credentials.findPasswordHash(user.getId());
-        return PasswordHasher.verify(password, storedHash) ? user : null;
+        return user;
     }
 
     //creates a participant account after checking the same rules as the profile tab

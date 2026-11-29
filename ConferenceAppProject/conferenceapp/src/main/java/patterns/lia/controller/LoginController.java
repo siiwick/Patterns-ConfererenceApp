@@ -15,6 +15,7 @@ import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.exceptions.DataAccessException;
+import patterns.lia.exceptions.ValidationException;
 import patterns.lia.model.User;
 import patterns.lia.model.enums.Role;
 import patterns.lia.service.AuthService;
@@ -44,25 +45,18 @@ public class LoginController implements LanguageListener {
 
     @FXML
     public void login() throws IOException {
-        String email = emailField.getText() == null ? "" : emailField.getText().trim();
-        String password = passwordField.getText() == null ? "" : passwordField.getText();
-
-        if (email.isEmpty() || password.isEmpty()) {
-            showError(lang.get("validation.login.empty"));
-            return;
-        }
-
+        //the rules are checked in AuthService; this only reads the fields and shows the result
         User user;
         try {
-            user = authService.login(email, password);
+            user = authService.login(emailField.getText(), passwordField.getText());
+        } catch (ValidationException e) {
+            if (e.getMessage().equals("validation.login.invalid")) {
+                passwordField.clear();
+            }
+            showError(lang.message(e.getMessage(), e.getArgs()));
+            return;
         } catch (DataAccessException e) {
             showError(lang.get(e.getMessage()));
-            return;
-        }
-
-        if (user == null) {
-            passwordField.clear();
-            showError(lang.get("validation.login.invalid"));
             return;
         }
 
