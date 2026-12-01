@@ -7,7 +7,9 @@ import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.report.ReportTable;
 import patterns.lia.utilities.LanguageManager;
 
-//report 2: confirmed participants of one conference
+/**
+ * Report 2: confirmed participants of the selected conference.
+ */
 public class ConferenceParticipantsReport implements ReportStrategy {
 
     private final ReportDao reportDao;

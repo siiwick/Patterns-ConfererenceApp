@@ -16,6 +16,7 @@ import org.junit.jupiter.api.Test;
 import patterns.lia.dao.UserDao;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.exceptions.AccessDeniedException;
+import patterns.lia.exceptions.ValidationException;
 import patterns.lia.model.User;
 import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.enums.Role;
@@ -166,7 +167,8 @@ class ReportServiceTest {
         UserSession.login(admin);
         ReportStrategy participants = report("report.conferenceParticipants");
 
-        assertThrows(IllegalArgumentException.class, () -> service.generate(participants, null));
+        ValidationException e = assertThrows(ValidationException.class, () -> service.generate(participants, null));
+        assertEquals("reports.select.required", e.getMessage());
     }
 
     @Test

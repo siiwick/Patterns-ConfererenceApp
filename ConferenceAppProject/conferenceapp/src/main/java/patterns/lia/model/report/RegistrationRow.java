@@ -4,6 +4,9 @@ import java.time.LocalDateTime;
 
 import patterns.lia.model.enums.RegistrationStatus;
 
+/**
+ * One registration of a participant, read for the participant registrations report.
+ */
 public class RegistrationRow {
 
     private long conferenceId;

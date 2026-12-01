@@ -23,6 +23,9 @@ import patterns.lia.utilities.LanguageListener;
 import patterns.lia.utilities.LanguageManager;
 import patterns.lia.utilities.UserSession;
 
+/**
+ * Login screen: checks the email and password, then opens the dashboard for the user's role.
+ */
 public class LoginController implements LanguageListener {
 
     @FXML

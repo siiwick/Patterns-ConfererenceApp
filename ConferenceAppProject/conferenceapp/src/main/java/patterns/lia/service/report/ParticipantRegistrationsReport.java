@@ -14,7 +14,9 @@ import patterns.lia.model.report.RegistrationRow;
 import patterns.lia.model.report.ReportTable;
 import patterns.lia.utilities.LanguageManager;
 
-//report 4: every conference one participant registered for
+/**
+ * Report 4: confirmed and wait-listed conferences of the selected participant.
+ */
 public class ParticipantRegistrationsReport implements ReportStrategy {
 
     private final ReportDao reportDao;

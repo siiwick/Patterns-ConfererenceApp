@@ -2,6 +2,9 @@ package patterns.lia.model.report;
 
 import java.util.List;
 
+/**
+ * Result of a report: translated column headers and rows of text cells.
+ */
 public class ReportTable {
 
     private final List<String> columns;

@@ -18,6 +18,9 @@ import patterns.lia.service.UserService;
 import patterns.lia.utilities.LanguageManager;
 import patterns.lia.utilities.UserSession;
 
+/**
+ * Profile tab shared by both dashboards: updates the user's details and password.
+ */
 public class ProfileController {
 
     private static final String SUCCESS_STYLE = "-fx-text-fill: #2e7d32;";

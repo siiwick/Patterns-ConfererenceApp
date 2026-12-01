@@ -26,6 +26,9 @@ import patterns.lia.utilities.LanguageListener;
 import patterns.lia.utilities.LanguageManager;
 import patterns.lia.utilities.UserSession;
 
+/**
+ * Sign-up screen: creates a participant account and logs the new user in.
+ */
 public class CreateAccountController implements LanguageListener {
 
     @FXML

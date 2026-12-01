@@ -7,7 +7,9 @@ import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.report.ReportTable;
 import patterns.lia.utilities.LanguageManager;
 
-//report 5: conferences from most to least full
+/**
+ * Report 5: seats taken and occupancy percentage of each conference, from most to least full.
+ */
 public class OccupancyReport implements ReportStrategy {
 
     private final ReportDao reportDao;

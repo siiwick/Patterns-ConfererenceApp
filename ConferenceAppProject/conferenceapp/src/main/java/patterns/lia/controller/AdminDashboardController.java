@@ -23,6 +23,7 @@ import javafx.stage.Stage;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.exceptions.AccessDeniedException;
 import patterns.lia.exceptions.DataAccessException;
+import patterns.lia.exceptions.ValidationException;
 import patterns.lia.model.User;
 import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.enums.Role;
@@ -34,6 +35,10 @@ import patterns.lia.utilities.LanguageListener;
 import patterns.lia.utilities.LanguageManager;
 import patterns.lia.utilities.UserSession;
 
+/**
+ * Administrator dashboard: report menu, report results and profile. Only admins
+ * can open it.
+ */
 public class AdminDashboardController implements LanguageListener {
 
     @FXML
@@ -139,6 +144,10 @@ public class AdminDashboardController implements LanguageListener {
         ReportTable table;
         try {
             table = reportService.generate(report, selectedId);
+        } catch (ValidationException e) {
+            clearTable("");
+            feedbackLabel.setText(lang.message(e.getMessage(), e.getArgs()));
+            return;
         } catch (DataAccessException | AccessDeniedException e) {
             clearTable("");
             feedbackLabel.setText(lang.get(e.getMessage()));
@@ -156,11 +165,9 @@ public class AdminDashboardController implements LanguageListener {
             int column = i;
             TableColumn<List<String>, String> tableColumn = new TableColumn<>(table.getColumns().get(i));
             tableColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().get(column)));
-            //every column gets an equal share of the table width (minus room for the vertical scroll bar),
-            //and keeps it when the window is resized
+            //every column gets an equal share of the table width, and keeps it when the window is resized
             tableColumn.prefWidthProperty().bind(reportTable.widthProperty().subtract(20).divide(columnCount));
             tableColumn.setMinWidth(70);
-            //the width is bound, so dragging a header edge must be turned off
             tableColumn.setResizable(false);
             reportTable.getColumns().add(tableColumn);
         }

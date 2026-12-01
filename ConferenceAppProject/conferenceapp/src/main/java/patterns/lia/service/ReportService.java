@@ -6,6 +6,7 @@ import java.util.List;
 import patterns.lia.dao.ReportDao;
 import patterns.lia.dao.UserDao;
 import patterns.lia.db.DatabaseManager;
+import patterns.lia.exceptions.ValidationException;
 import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.enums.Role;
 import patterns.lia.model.report.ReportOption;
@@ -68,7 +69,7 @@ public class ReportService {
     public ReportTable generate(ReportStrategy report, Long selectedId) {
         UserSession.requireRole(Role.ADMIN);
         if (report.getInput() != ReportInput.NONE && selectedId == null) {
-            throw new IllegalArgumentException("This report needs a selection first");
+            throw new ValidationException("reports.select.required");
         }
         return report.generate(selectedId);
     }
