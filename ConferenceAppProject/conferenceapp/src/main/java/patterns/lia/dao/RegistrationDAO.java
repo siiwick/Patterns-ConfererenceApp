@@ -56,6 +56,16 @@ public class RegistrationDAO {
             DBLogger.log("Failed to insert registration: " + e);
         }
     }
+    public void unregister(User user,Conference conf) {
+        String delete = "DELETE FROM registrations WHERE user_id=? AND conference_id=?";
+        try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(delete)) {
+            statement.setLong(1, user.getId());
+            statement.setLong(2, conf.getConferenceId());
+            statement.executeUpdate();
+        } catch (SQLException e) {
+            DBLogger.log("Failed to delete registration: " + e);
+        }
+    }
     public Registration getRegistrationById(long id){
         String selectConf = "SELECT * FROM registrations WHERE registration_id=?;";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(selectConf)) {
@@ -77,6 +87,24 @@ public class RegistrationDAO {
                                 SELECT * FROM users
                                 WHERE user_id IN (
                                         SELECT user_id FROM registrations WHERE conference_id=? AND status='CONFIRMED')""";
+        try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getRegistered)) {
+            List<User> registeredUsers=new ArrayList<>();
+            statement.setInt(1,conference.getConferenceId());
+            ResultSet results=statement.executeQuery();
+            while(results.next()){
+                registeredUsers.add(new User(results.getLong("user_id"),results.getString("full_name"),results.getString("email"),results.getInt("age"), Role.valueOf(results.getString("role")), DateTimeUtil.parse(results.getString("created_at"))));
+            }
+            return registeredUsers;
+        }catch (SQLException e) {
+            DBLogger.log("Failed to get registered users: " + e);
+            return null;
+        }
+    }
+    public List<User> getWaitlist(Conference conference){
+        String getRegistered="""
+                                SELECT * FROM users
+                                WHERE user_id IN (
+                                        SELECT user_id FROM registrations WHERE conference_id=? AND status='WAITLISTED')""";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getRegistered)) {
             List<User> registeredUsers=new ArrayList<>();
             statement.setInt(1,conference.getConferenceId());

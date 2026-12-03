@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.layout.HBox?>
@@ -21,14 +22,14 @@
             <Font name="Franklin Gothic Medium Cond" size="18.0" />
             </font>
         </Label>
-        <TableView fx:id="conferencesTable" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="200.0"></TableView>
+        <TableView fx:id="conferencesTable" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="200.0" onMouseClicked="#selectConference"></TableView>
         <HBox alignment="CENTER" spacing="20.0">
             <Label text="%participant.sort.label"></Label>
             <ComboBox fx:id="sortBox">
             </ComboBox>
         </HBox>
-        <HBox>
-            <Button text="%admin.conferences.removeConf"></Button>
+        <HBox spacing="20.0">
+            <Button text="%admin.conferences.removeConf" onAction="#deleteConference"></Button>
             <Button text="%admin.conferences.addConf"></Button>
         </HBox>
     </VBox>
@@ -38,8 +39,15 @@
                 <Font name="Franklin Gothic Medium Cond" size="15.0" />
             </font>
         </Label>
-        <TableView minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="100.0" fx:id="participantsTable"></TableView>
-        <Button text="%admin.conferences.removePart"></Button>
-        <Label fx:id="feedbackLabel" text="placeholder so i can see how it looks"></Label>
+        <ListView minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="100.0" fx:id="participantsList"></ListView>
+        <Button text="%admin.conferences.removePart" onAction="#deleteRegistered"></Button>
+        <Label text="%admin.conferences.waitlist">
+            <font>
+                <Font name="Franklin Gothic Medium Cond" size="15.0" />
+            </font>
+        </Label>
+        <ListView minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="100.0" fx:id="waitlist"></ListView>
+        <Button text="%admin.conferences.removePart" onAction="#deleteWaitlisted"></Button>
+        <Label fx:id="feedbackLabel"></Label>
     </VBox>
 </HBox>

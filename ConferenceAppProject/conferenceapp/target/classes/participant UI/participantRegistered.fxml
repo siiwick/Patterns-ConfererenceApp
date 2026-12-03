@@ -5,7 +5,9 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.control.ComboBox?>
 
 <VBox alignment="TOP_CENTER" spacing="20.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="patterns.lia.controller.RegistrationsController">
     <padding>
@@ -26,7 +28,7 @@
         <padding>
         <Insets top="40.0" />
         </padding>
-        <Button text="%participant.unregister"></Button>
+        <Button text="%participant.unregister" onAction="#unregister"></Button>
         <Label fx:id="feedbackLabel" text="placeholder so i can see how it looks"></Label>
     </VBox>
 </VBox>

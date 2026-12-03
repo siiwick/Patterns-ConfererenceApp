@@ -30,7 +30,7 @@
         <padding>
         <Insets top="40.0" />
         </padding>
-        <Button text="%participant.conferences.register"></Button>
+        <Button text="%participant.conferences.register" onAction="#register"></Button>
         <Label fx:id="feedbackLabel" text="placeholder so i can see how it looks"></Label>
     </VBox>
 </VBox>
