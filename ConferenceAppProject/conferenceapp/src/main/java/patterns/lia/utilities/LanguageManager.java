@@ -6,14 +6,15 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.FormatStyle;
 import java.util.ArrayList;
-import java.util.List;
+import java.util.LinkedHashSet;
 import java.util.Locale;
 import java.util.ResourceBundle;
+import java.util.Set;
 
 /**
  * Subject in the Observer pattern: holds the current language and notifies
- * listeners when it changes. There is one shared instance so every screen uses
- * the same language.
+ * listeners when it changes. Singleton pattern: there is one shared instance
+ * (private constructor, get())
  */
 public final class LanguageManager {
 
@@ -22,9 +23,11 @@ public final class LanguageManager {
 
     private static final String BUNDLE_NAME = "i18n.messages";
 
+    //singleton:
     private static final LanguageManager INSTANCE = new LanguageManager();
 
-    private final List<LanguageListener> listeners = new ArrayList<>();
+    //LinkedHashSet: a screen can only be registered once, and listeners are notified in the order they registered
+    private final Set<LanguageListener> listeners = new LinkedHashSet<>();
     private Locale locale;
     private ResourceBundle bundle;
 
@@ -45,9 +48,7 @@ public final class LanguageManager {
     }
 
     public void addListener(LanguageListener listener) {
-        if (!listeners.contains(listener)) {
-            listeners.add(listener);
-        }
+        listeners.add(listener);
     }
 
     public void removeListener(LanguageListener listener) {
@@ -55,6 +56,7 @@ public final class LanguageManager {
     }
 
     //changes the language and notifies every listener
+    //loops over a copy because a screen removes itself from the set while reloading
     public void setLocale(Locale newLocale) {
         setLocaleWithoutNotifying(newLocale);
         new ArrayList<>(listeners).forEach(listener -> listener.onLanguageChanged(bundle));
@@ -73,6 +75,12 @@ public final class LanguageManager {
     //text for a key with values filled in
     public String format(String key, Object... args) {
         return new MessageFormat(bundle.getString(key), locale).format(args);
+    }
+
+    //text for a key that may or may not have values, like from a ValidationException
+    //only messages with values go through MessageFormat, so the others can use a normal apostrophe
+    public String message(String key, Object... args) {
+        return args == null || args.length == 0 ? get(key) : format(key, args);
     }
 
     public String formatDateTime(LocalDateTime value) {

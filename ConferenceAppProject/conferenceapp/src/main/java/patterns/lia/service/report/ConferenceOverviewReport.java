@@ -7,7 +7,9 @@ import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.report.ReportTable;
 import patterns.lia.utilities.LanguageManager;
 
-//report 1: every conference with its seats
+/**
+ * Report 1: every conference with its details, capacity, confirmed count and seats left.
+ */
 public class ConferenceOverviewReport implements ReportStrategy {
 
     private final ReportDao reportDao;

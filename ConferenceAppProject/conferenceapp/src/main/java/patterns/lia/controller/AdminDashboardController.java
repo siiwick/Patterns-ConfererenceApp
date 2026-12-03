@@ -23,6 +23,7 @@ import javafx.stage.Stage;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.exceptions.AccessDeniedException;
 import patterns.lia.exceptions.DataAccessException;
+import patterns.lia.exceptions.ValidationException;
 import patterns.lia.model.User;
 import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.enums.Role;
@@ -34,6 +35,10 @@ import patterns.lia.utilities.LanguageListener;
 import patterns.lia.utilities.LanguageManager;
 import patterns.lia.utilities.UserSession;
 
+/**
+ * Administrator dashboard: report menu, report results and profile. Only admins
+ * can open it.
+ */
 public class AdminDashboardController implements LanguageListener {
 
     @FXML
@@ -63,6 +68,9 @@ public class AdminDashboardController implements LanguageListener {
     @FXML
     private Label feedbackLabel;
 
+    @FXML
+    private ProfileController profileController;
+
     private final LanguageManager lang = LanguageManager.get();
     private final ReportService reportService = new ReportService(DatabaseManager.getDefault());
 
@@ -80,6 +88,8 @@ public class AdminDashboardController implements LanguageListener {
         reportList.getSelectionModel().selectedIndexProperty().addListener((obs, oldIndex, newIndex) -> showReport(newIndex.intValue()));
 
         reportTable.setPlaceholder(new Label(lang.get("reports.details.placeholder")));
+
+        profileController.setOnProfileSaved(updated -> usernameLabel.setText(updated.getFullName()));
 
         lang.addListener(this);
     }
@@ -134,6 +144,10 @@ public class AdminDashboardController implements LanguageListener {
         ReportTable table;
         try {
             table = reportService.generate(report, selectedId);
+        } catch (ValidationException e) {
+            clearTable("");
+            feedbackLabel.setText(lang.message(e.getMessage(), e.getArgs()));
+            return;
         } catch (DataAccessException | AccessDeniedException e) {
             clearTable("");
             feedbackLabel.setText(lang.get(e.getMessage()));
@@ -146,10 +160,15 @@ public class AdminDashboardController implements LanguageListener {
     //builds one column per header; each row is a list of cells
     private void showTable(ReportTable table) {
         reportTable.getColumns().clear();
-        for (int i = 0; i < table.getColumns().size(); i++) {
+        int columnCount = table.getColumns().size();
+        for (int i = 0; i < columnCount; i++) {
             int column = i;
             TableColumn<List<String>, String> tableColumn = new TableColumn<>(table.getColumns().get(i));
             tableColumn.setCellValueFactory(cell -> new ReadOnlyStringWrapper(cell.getValue().get(column)));
+            //every column gets an equal share of the table width, and keeps it when the window is resized
+            tableColumn.prefWidthProperty().bind(reportTable.widthProperty().subtract(20).divide(columnCount));
+            tableColumn.setMinWidth(70);
+            tableColumn.setResizable(false);
             reportTable.getColumns().add(tableColumn);
         }
         reportTable.setPlaceholder(new Label(lang.get("reports.empty")));
@@ -195,7 +214,7 @@ public class AdminDashboardController implements LanguageListener {
         lang.toggle();
     }
 
-    //Observer: reload the dashboard in the new language, keeping the tab, report and selection
+    //Observer: reload the dashboard in the new language, keeping the tab, report, selection and unsaved profile edits
     @Override
     public void onLanguageChanged(ResourceBundle bundle) {
         lang.removeListener(this);
@@ -204,6 +223,7 @@ public class AdminDashboardController implements LanguageListener {
             Parent root = loader.load();
             AdminDashboardController newController = loader.getController();
             newController.tabPane.getSelectionModel().select(tabPane.getSelectionModel().getSelectedIndex());
+            newController.profileController.copyFrom(profileController);
 
             int selectedReport = reportList.getSelectionModel().getSelectedIndex();
             if (selectedReport >= 0) {

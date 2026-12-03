@@ -2,6 +2,9 @@ package patterns.lia.model.report;
 
 import java.time.LocalDateTime;
 
+/**
+ * One participant of a conference, read for the participants and waiting-list reports.
+ */
 public class ParticipantRow {
 
     private long userId;

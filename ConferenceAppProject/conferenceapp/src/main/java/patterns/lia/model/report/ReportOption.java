@@ -1,5 +1,8 @@
 package patterns.lia.model.report;
 
+/**
+ * A conference or participant the admin picks before running a report.
+ */
 public class ReportOption {
 
     private final long id;

@@ -7,7 +7,9 @@ import patterns.lia.model.enums.ReportInput;
 import patterns.lia.model.report.ReportTable;
 import patterns.lia.utilities.LanguageManager;
 
-//report 6: conferences nobody has registered for
+/**
+ * Report 6: conferences with no confirmed participants and no waiting-list entries.
+ */
 public class UnregisteredConferencesReport implements ReportStrategy {
 
     private final ReportDao reportDao;
