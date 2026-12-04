@@ -14,6 +14,7 @@ import patterns.lia.db.DatabaseManager;
 import patterns.lia.model.Conference;
 import patterns.lia.model.User;
 import patterns.lia.model.enums.Role;
+import patterns.lia.service.BuildTable;
 import patterns.lia.service.ConferenceService;
 import patterns.lia.utilities.UserSession;
 
@@ -31,15 +32,7 @@ public class RegistrationsController {
         System.out.println(DatabaseManager.getDefault().getUrl());
         List<Conference> conferences=service.getConferencesRegistered(user);
         if(conferences!=null){
-            ObservableList<Conference> tableItems=FXCollections.observableArrayList(conferences);
-            registrationTable.setItems(tableItems);
-            TableColumn<Conference,Integer> idColumn=new TableColumn<>(resources.getString("column.id"));
-            idColumn.setMinWidth(50);
-            idColumn.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
-            TableColumn<Conference,String> titleColumn=new TableColumn<>(resources.getString("column.title"));
-            titleColumn.setMinWidth(200);
-            titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
-            registrationTable.getColumns().addAll(idColumn,titleColumn);
+            BuildTable.buildTable(conferences, registrationTable, resources);
         }
         else feedbackLabel.setText("Error retrieving items from database");
     }

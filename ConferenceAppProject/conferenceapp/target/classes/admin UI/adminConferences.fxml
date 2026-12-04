@@ -22,7 +22,7 @@
             <Font name="Franklin Gothic Medium Cond" size="18.0" />
             </font>
         </Label>
-        <TableView fx:id="conferencesTable" minHeight="0.0" minWidth="0.0" prefHeight="160.0" prefWidth="200.0" onMouseClicked="#selectConference"></TableView>
+        <TableView fx:id="conferencesTable"  onMouseClicked="#selectConference"></TableView>
         <HBox alignment="CENTER" spacing="20.0">
             <Label text="%participant.sort.label"></Label>
             <ComboBox fx:id="sortBox">
@@ -30,7 +30,8 @@
         </HBox>
         <HBox spacing="20.0">
             <Button text="%admin.conferences.removeConf" onAction="#deleteConference"></Button>
-            <Button text="%admin.conferences.addConf"></Button>
+            <Button text="%admin.conferences.addConf" onAction="#addConference"></Button>
+            <Button text="%admin.alter.updateTitle" onAction="#updateConference"></Button>
         </HBox>
     </VBox>
     <VBox spacing="20.0" alignment="TOP_RIGHT">

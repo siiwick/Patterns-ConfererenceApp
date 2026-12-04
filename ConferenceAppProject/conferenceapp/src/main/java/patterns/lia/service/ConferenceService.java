@@ -52,7 +52,12 @@ public class ConferenceService {
         }
         return false;
     }
-    //update conference
+    public void updateConference(Conference conf){
+        confDao.update(conf);
+    }
+    public void addConference(Conference conf){
+        confDao.insertConference(conf);
+    }
     //remove participant
     public boolean removeParticipant(Conference conf,User user){
         boolean present=false;

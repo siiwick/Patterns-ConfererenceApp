@@ -1,23 +1,26 @@
 package patterns.lia.controller;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
-
-import javafx.beans.value.ChangeListener;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TablePosition;
 import javafx.scene.control.TableView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import patterns.lia.App;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.model.Conference;
 import patterns.lia.model.User;
+import patterns.lia.service.BuildTable;
 import patterns.lia.service.ConferenceService;
 
 public class AdminConferencesController {
@@ -40,15 +43,7 @@ public class AdminConferencesController {
     private void initialize() {
         List<Conference> conferences=service.getConferences();
         if(conferences!=null){
-            ObservableList<Conference> tableItems=FXCollections.observableArrayList(conferences);
-            conferencesTable.setItems(tableItems);
-            TableColumn<Conference,Integer> idColumn=new TableColumn<>(resources.getString("column.id"));
-            idColumn.setMinWidth(50);
-            idColumn.setCellValueFactory(new PropertyValueFactory<>("conferenceId"));
-            TableColumn<Conference,String> titleColumn=new TableColumn<>(resources.getString("column.title"));
-            titleColumn.setMinWidth(200);
-            titleColumn.setCellValueFactory(new PropertyValueFactory<>("title"));
-            conferencesTable.getColumns().addAll(idColumn,titleColumn);
+            BuildTable.buildTable(conferences,conferencesTable,resources);
         }
         else feedbackLabel.setText("");
     }
@@ -97,5 +92,39 @@ public class AdminConferencesController {
             if(service.removeParticipant(conference,selected)) feedbackLabel.setText(resources.getString("admin.deleteconf.success"));
             else feedbackLabel.setText(resources.getString("admin.deleteconf.fail"));
         }
+    }
+    @FXML 
+    public void addConference(){
+        try{
+            System.out.println("loading");
+            AlterConferenceConroller.setOpenConference(null);
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("/admin UI/alterConference.fxml"),resources);
+            Scene scene = new Scene(loader.load(), 450, 520);
+            Stage stage=new Stage();
+            stage.setScene(scene);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+        }
+        catch(IOException e){
+            System.out.println(e);
+        }
+    }
+    @FXML 
+    public void updateConference(){
+        if(conferencesTable.getSelectionModel().getSelectedItem()!=null){
+            try{
+            AlterConferenceConroller.setOpenConference(conferencesTable.getSelectionModel().getSelectedItem());
+            FXMLLoader loader = new FXMLLoader(App.class.getResource("/admin UI/alterConference.fxml"),resources);
+            Scene scene = new Scene(loader.load(), 450, 520);
+            Stage stage=new Stage();
+            stage.setScene(scene);
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.show();
+            }
+            catch(IOException e){
+                e.printStackTrace();
+            }
+        }
+        else feedbackLabel.setText(resources.getString("participant.conferences.empty"));
     }
 }

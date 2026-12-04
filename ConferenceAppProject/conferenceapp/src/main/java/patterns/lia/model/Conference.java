@@ -8,14 +8,18 @@ import patterns.lia.utilities.DateTimeUtil;
 public class Conference {
     private SimpleIntegerProperty conferenceId;
     private SimpleStringProperty title;
-    private int capacity;
+    private SimpleIntegerProperty capacity;
+    private SimpleStringProperty startProperty;
+    private SimpleStringProperty endProperty;
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String venue;
     public Conference(int conferenceId, String title, int capacity, LocalDateTime startTime,LocalDateTime endTime, String venue) {
         this.conferenceId = new SimpleIntegerProperty(conferenceId);
         this.title = new SimpleStringProperty(title);
-        this.capacity = capacity;
+        this.capacity = new SimpleIntegerProperty(capacity);
+        this.startProperty=new SimpleStringProperty(startTime.toString());
+        this.endProperty=new SimpleStringProperty(endTime.toString());
         this.startTime = startTime;
         this.endTime = endTime;
         this.venue = venue;
@@ -27,7 +31,7 @@ public class Conference {
         return title.get();
     }
     public int getCapacity() {
-        return capacity;
+        return capacity.get();
     }
     public LocalDateTime getStartTime() {
         return startTime;
@@ -45,7 +49,7 @@ public class Conference {
         this.title = new SimpleStringProperty(title);
     }
     public void setCapacity(int capacity) {
-        this.capacity = capacity;
+        this.capacity = new SimpleIntegerProperty(capacity);
     }
     public void setStartTime(LocalDateTime startTime) {
         this.startTime = startTime;
@@ -63,10 +67,16 @@ public class Conference {
     public boolean equals(Conference conference){
         if(conferenceId.get()!=conference.getConferenceId()) return false;
         if(!title.get().equals(conference.getTitle()))return false;
-        if(capacity!=conference.getCapacity()) return false;
+        if(capacity.get()!=conference.getCapacity()) return false;
         if(!DateTimeUtil.parse(DateTimeUtil.format(startTime)).equals(DateTimeUtil.parse(DateTimeUtil.format(conference.getStartTime())))) return false;
         if(!DateTimeUtil.parse(DateTimeUtil.format(endTime)).equals(DateTimeUtil.parse(DateTimeUtil.format(conference.getEndTime())))) return false;
         if(!venue.equals(conference.getVenue())) return false;
         return true;
+    }
+    public String getStartProperty() {
+        return startProperty.get();
+    }
+    public String getEndProperty() {
+        return endProperty.get();
     }
 }
