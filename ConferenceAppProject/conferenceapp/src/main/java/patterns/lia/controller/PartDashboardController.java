@@ -30,7 +30,8 @@ public class PartDashboardController implements LanguageListener {
     private ProfileController profileController;
 
     private final LanguageManager lang = LanguageManager.get();
-
+    @FXML
+    private ResourceBundle resources;
     @FXML
     private void initialize() {
         //only participants
@@ -79,5 +80,20 @@ public class PartDashboardController implements LanguageListener {
     @FXML
     public void exit() {
         Platform.exit();
+    }
+    @FXML 
+    void reload(){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/participant UI/participantDashboard.fxml"),resources);
+            Parent root = loader.load();
+            PartDashboardController newController = loader.getController();
+            newController.tabPane.getSelectionModel().select(tabPane.getSelectionModel().getSelectedIndex());
+            newController.profileController.copyFrom(profileController);
+
+            usernameLabel.getScene().setRoot(root);
+            ((Stage) root.getScene().getWindow()).setTitle(resources.getString("app.title"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 }

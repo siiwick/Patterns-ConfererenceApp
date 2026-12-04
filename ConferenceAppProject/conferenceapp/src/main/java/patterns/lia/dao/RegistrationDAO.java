@@ -18,12 +18,15 @@ import patterns.lia.model.User;
 import patterns.lia.model.enums.RegistrationStatus;
 import patterns.lia.model.enums.Role;
 import patterns.lia.utilities.DateTimeUtil;
-
+/**
+ * Class to access registration information from the database, including user and conference information
+ */
 public class RegistrationDAO {
     private final DatabaseManager dbm;
     public RegistrationDAO(DatabaseManager dbm){
         this.dbm=dbm;
     }
+    //returns a list of all registrations
     public List<Registration> getRegistrations(){
         String selectAll = "Select * From registrations";
         try (Connection connection = dbm.getConnection(); Statement statement = connection.createStatement()) {
@@ -38,6 +41,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //registers a user for a conference
     public void register(User user,Conference conference){
         String insertConf = "INSERT INTO registrations(user_id,conference_id,status,waitlist_position) VALUES(?,?,?,?)";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(insertConf)) {
@@ -48,6 +52,7 @@ public class RegistrationDAO {
                 statement.setInt(4,countRegistrations(conference));
             }
             else{
+                System.out.println("fine");
                 statement.setString(3,"CONFIRMED");
                 statement.setNull(4,Types.INTEGER);
             }
@@ -56,6 +61,7 @@ public class RegistrationDAO {
             DBLogger.log("Failed to insert registration: " + e);
         }
     }
+    //unregisters a user from a conference
     public void unregister(User user,Conference conf) {
         String delete = "DELETE FROM registrations WHERE user_id=? AND conference_id=?";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(delete)) {
@@ -66,6 +72,7 @@ public class RegistrationDAO {
             DBLogger.log("Failed to delete registration: " + e);
         }
     }
+    //returns a registration from the database by id
     public Registration getRegistrationById(long id){
         String selectConf = "SELECT * FROM registrations WHERE registration_id=?;";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(selectConf)) {
@@ -82,6 +89,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //returns a list of all users registered for a conference
     public List<User> getRegisteredUsers(Conference conference){
         String getRegistered="""
                                 SELECT * FROM users
@@ -100,6 +108,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //returns a list of all users waitlisted for a conference
     public List<User> getWaitlist(Conference conference){
         String getRegistered="""
                                 SELECT * FROM users
@@ -118,6 +127,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //returns a list of all conferences registered for by a user
     public List<Conference> getConferencesRegistered(User user){
         String getRegistered="""
                                 SELECT * FROM conferences
@@ -136,6 +146,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //returns a list of all conferences a user has been waitlisted for
     public List<Conference> getConferencesWaitlisted(User user){
         String getWaitlisted="""
                                 SELECT * FROM conferences
@@ -154,6 +165,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //returns a list of all conferences a user has not registered for
     public List<Conference> getConferencesNotRegistered(User user){
         String getUnRegistered="""
                                 SELECT * FROM conferences
@@ -172,6 +184,7 @@ public class RegistrationDAO {
             return null;
         }
     }
+    //updates a registration
     public void update(Registration registration){
         String delete = "UPDATE registrations SET waitlist_position=?,status=? WHERE registration_id=?";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(delete)) {
@@ -184,6 +197,7 @@ public class RegistrationDAO {
             DBLogger.log("Failed to update registration: " + e);
         }
     }
+    //deletes a registration
     public void delete(int id) {
         String delete = "DELETE FROM registrations WHERE registration_id=?";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(delete)) {
@@ -193,7 +207,7 @@ public class RegistrationDAO {
             DBLogger.log("Failed to delete registration: " + e);
         }
     }
-
+    //returns wether the registration is full for a conference
     private boolean registrationFull(Conference conference){
         String selectCapacity = "SELECT capacity FROM conferences WHERE conference_id=?;";
         String selectAttendance="SELECT COUNT(*) FROM registrations WHERE conference_id=? AND status='CONFIRMED'";
@@ -208,12 +222,13 @@ public class RegistrationDAO {
                 if(attendence<capacity) return false;
                 return true;
             }
-            else return true;
+            else return false;
         }catch(SQLException e){
             DBLogger.log("Failed to get conference by ID: "+e);
             return true;
         }
     }
+    //returns the number of registrations for a conference
     private int countRegistrations(Conference conference){
         String selectAttendance="SELECT COUNT(*) FROM registrations WHERE conference_id=? AND status='CONFIRMED'";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(selectAttendance)){

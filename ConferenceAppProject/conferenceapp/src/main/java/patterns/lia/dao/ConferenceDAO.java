@@ -14,6 +14,9 @@ import patterns.lia.db.DatabaseManager;
 import patterns.lia.model.Conference;
 import patterns.lia.utilities.DateTimeUtil;
 
+/**
+ * Class to access conference information from the database
+ */
 public class ConferenceDAO {
 
     private final DatabaseManager dbm;
@@ -21,7 +24,7 @@ public class ConferenceDAO {
     public ConferenceDAO(DatabaseManager dbm) {
         this.dbm = dbm;
     }
-
+    //returns a list of all conferences in the database
     public List<Conference> getConferences() {
         String selectAll = "SELECT * FROM conferences";
         try (Connection connection = dbm.getConnection(); Statement statement = connection.createStatement()) {
@@ -36,7 +39,7 @@ public class ConferenceDAO {
             return null;
         }
     }
-
+    //returns a conference by is
     public Conference getConferenceById(int id) {
         String selectConf = "SELECT * FROM conferences WHERE conference_id=?;";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(selectConf)) {
@@ -53,7 +56,7 @@ public class ConferenceDAO {
             return null;
         }
     }
-
+    //insert a conference into the database
     public void insertConference(Conference conference) {
         String insertConf = "INSERT INTO conferences(title,capacity,start_datetime,end_datetime,venue) VALUES(?,?,?,?,?)";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(insertConf)) {
@@ -67,7 +70,7 @@ public class ConferenceDAO {
             DBLogger.log("Failed to insert conference: " + e);
         }
     }
-
+    //delete conference from the database
     public void delete(int id) {
         String delete = "DELETE FROM conferences WHERE conference_id=?";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(delete)) {
@@ -77,7 +80,7 @@ public class ConferenceDAO {
             DBLogger.log("Failed to delete conference: " + e);
         }
     }
-
+    //update a conference in the database
     public void update(Conference conference) {
         String delete = "UPDATE conferences SET title=?,capacity=?,start_datetime=?,end_datetime=?,venue=? WHERE conference_id = ?";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(delete)) {
@@ -92,7 +95,6 @@ public class ConferenceDAO {
             DBLogger.log("Failed to update conference: " + e);
         }
     }
-
     private class DBLogger {
 
         private static final Logger logger = Logger.getLogger(DBLogger.class.getName());

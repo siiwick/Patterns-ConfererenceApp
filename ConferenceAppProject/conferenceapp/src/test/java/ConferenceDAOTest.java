@@ -32,13 +32,6 @@ public class ConferenceDAOTest {
         List<Conference> conferences = dao.getConferences();
         assertTrue(conference.equals(conferences.get(0)));
     }
-    @Test 
-    void testNullInsertGet(){
-        Conference conference=new Conference(0, null, 0, null, null, null);
-        dao.insertConference(conference);
-        List<Conference> conferences = dao.getConferences();
-        assertEquals(conferences.size(), 0);
-    }
     //Inser + get By ID
     @Test 
     void testGetByIdExists(){

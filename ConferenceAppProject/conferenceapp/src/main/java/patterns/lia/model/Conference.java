@@ -4,13 +4,17 @@ import java.time.LocalDateTime;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
 import patterns.lia.utilities.DateTimeUtil;
-
+/**
+ * Model to represent conferences, mirrors the conferences table in the database
+ */
 public class Conference {
+    //Properties are for ease of use in the tables
     private SimpleIntegerProperty conferenceId;
     private SimpleStringProperty title;
     private SimpleIntegerProperty capacity;
     private SimpleStringProperty startProperty;
     private SimpleStringProperty endProperty;
+    //seperate localDateTime fields for logical uses
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String venue;

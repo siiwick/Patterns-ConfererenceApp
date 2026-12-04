@@ -46,7 +46,7 @@
         <TextField fx:id="endField"></TextField>
     </HBox>
     <HBox alignment="CENTER" spacing="40.0">
-        <Button text="%admin.alter.cancel"></Button>
+        <Button text="%admin.alter.cancel" fx:id="cancelButton" onAction="#cancel"></Button>
         <Button fx:id="confirmButton" onAction="#confirm"></Button>
     </HBox>
     <Label fx:id="feedback"></Label>

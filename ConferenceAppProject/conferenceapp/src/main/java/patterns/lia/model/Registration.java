@@ -1,7 +1,9 @@
 package patterns.lia.model;
 
 import patterns.lia.model.enums.RegistrationStatus;
-
+/**
+ * Model that represents a user's registration to a conference. Mirrors the registrations table in the database
+ */
 public class Registration {
     private long id;
     private long conferenceId;

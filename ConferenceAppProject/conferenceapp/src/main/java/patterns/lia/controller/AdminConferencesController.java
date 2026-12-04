@@ -8,9 +8,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
 import javafx.scene.control.TableView;
@@ -23,6 +21,9 @@ import patterns.lia.model.User;
 import patterns.lia.service.BuildTable;
 import patterns.lia.service.ConferenceService;
 
+/**
+ * Controller that  manages the conferences tab of the admin view
+ */
 public class AdminConferencesController {
     private ConferenceService service=new ConferenceService(DatabaseManager.getDefault());
     private List<User> participantsListContents;
@@ -31,8 +32,6 @@ public class AdminConferencesController {
     private ResourceBundle resources;
     @FXML 
     private TableView<Conference> conferencesTable;
-    @FXML
-    private ComboBox<String> sortBox;
     @FXML
     private ListView<String> participantsList;
     @FXML
@@ -79,8 +78,8 @@ public class AdminConferencesController {
         User selected=participantsListContents.get(index);
         if(selected!=null){
             Conference conference=conferencesTable.getSelectionModel().getSelectedItem();
-            if(service.removeParticipant(conference,selected)) feedbackLabel.setText(resources.getString("admin.deleteconf.success"));
-            else feedbackLabel.setText(resources.getString("admin.deleteconf.fail"));
+            if(service.removeParticipant(conference,selected)) feedbackLabel.setText(resources.getString("admin.deletePart.success"));
+            else feedbackLabel.setText(resources.getString("admin.deletePart.fail"));
         }
     }
     @FXML 
@@ -89,10 +88,11 @@ public class AdminConferencesController {
         User selected=waitlistContents.get(index);
         if(selected!=null){
             Conference conference=conferencesTable.getSelectionModel().getSelectedItem();
-            if(service.removeParticipant(conference,selected)) feedbackLabel.setText(resources.getString("admin.deleteconf.success"));
-            else feedbackLabel.setText(resources.getString("admin.deleteconf.fail"));
+            if(service.removeParticipant(conference,selected)) feedbackLabel.setText(resources.getString("admin.deletePart.success"));
+            else feedbackLabel.setText(resources.getString("admin.deletePart.fail"));
         }
     }
+    //the next two methods load a basic conference form as either a way to create a conference or edit an existing one
     @FXML 
     public void addConference(){
         try{

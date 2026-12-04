@@ -13,7 +13,9 @@ import patterns.lia.model.enums.Role;
 import patterns.lia.service.BuildTable;
 import patterns.lia.service.ConferenceService;
 import patterns.lia.utilities.UserSession;
-
+/**
+ *Controls the conference tab of the participant view
+ */
 public class ParticipantConferencesController{
     private ConferenceService service=new ConferenceService(DatabaseManager.getDefault());
     User user = UserSession.requireRole(Role.PARTICIPANT);
@@ -29,7 +31,7 @@ public class ParticipantConferencesController{
         if(conferences!=null){
             BuildTable.buildTable(conferences, conferencesTable, resources);
         }
-        else feedbackLabel.setText("");
+        else feedbackLabel.setText(resources.getString("error.database"));
     }
     @FXML 
     public void register(){

@@ -67,7 +67,8 @@ public class AdminDashboardController implements LanguageListener {
 
     @FXML
     private Label feedbackLabel;
-
+    @FXML
+    private ResourceBundle resources;
     @FXML
     private ProfileController profileController;
 
@@ -247,5 +248,32 @@ public class AdminDashboardController implements LanguageListener {
     @FXML
     public void exit() {
         Platform.exit();
+    }
+    @FXML 
+    void reload(){
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/admin UI/adminDashboard.fxml"), resources);
+            Parent root = loader.load();
+            AdminDashboardController newController = loader.getController();
+            newController.tabPane.getSelectionModel().select(tabPane.getSelectionModel().getSelectedIndex());
+            newController.profileController.copyFrom(profileController);
+
+            int selectedReport = reportList.getSelectionModel().getSelectedIndex();
+            if (selectedReport >= 0) {
+                newController.reportList.getSelectionModel().select(selectedReport);
+                ReportOption option = optionBox.getValue();
+                if (option != null) {
+                    newController.optionBox.getItems().stream()
+                            .filter(o -> o.getId() == option.getId())
+                            .findFirst()
+                            .ifPresent(newController.optionBox::setValue);
+                }
+            }
+
+            usernameLabel.getScene().setRoot(root);
+            ((Stage) root.getScene().getWindow()).setTitle(resources.getString("admin.title"));
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 }

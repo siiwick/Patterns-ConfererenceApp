@@ -9,7 +9,9 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
 import patterns.lia.model.Conference;
-
+/**
+ * General tool to populate a table with conference objects, as this process is repeted on multiple pages with different data in different tables
+ */
 public class BuildTable {
     public static void buildTable(List<Conference> conferences,TableView<Conference> table,ResourceBundle resources){
             ObservableList<Conference> tableItems=FXCollections.observableArrayList(conferences);

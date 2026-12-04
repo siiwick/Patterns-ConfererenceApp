@@ -23,16 +23,12 @@
             </font>
         </Label>
         <TableView fx:id="conferencesTable"  onMouseClicked="#selectConference"></TableView>
-        <HBox alignment="CENTER" spacing="20.0">
-            <Label text="%participant.sort.label"></Label>
-            <ComboBox fx:id="sortBox">
-            </ComboBox>
-        </HBox>
         <HBox spacing="20.0">
             <Button text="%admin.conferences.removeConf" onAction="#deleteConference"></Button>
             <Button text="%admin.conferences.addConf" onAction="#addConference"></Button>
             <Button text="%admin.alter.updateTitle" onAction="#updateConference"></Button>
         </HBox>
+        <Label fx:id="feedbackLabel"></Label>
     </VBox>
     <VBox spacing="20.0" alignment="TOP_RIGHT">
         <Label text="%admin.conferences.participants">
@@ -49,6 +45,5 @@
         </Label>
         <ListView minHeight="0.0" minWidth="0.0" prefHeight="140.0" prefWidth="100.0" fx:id="waitlist"></ListView>
         <Button text="%admin.conferences.removePart" onAction="#deleteWaitlisted"></Button>
-        <Label fx:id="feedbackLabel"></Label>
     </VBox>
 </HBox>

@@ -32,6 +32,7 @@
             <Label fx:id="usernameLabel" text="Username" />
             <HBox alignment="CENTER_RIGHT" spacing="5.0" HBox.hgrow="ALWAYS">
                <children>
+                  <Button text="%app.reload" onAction="#reload"></Button>
                   <Button mnemonicParsing="false" onAction="#logout" prefHeight="26.0" minWidth="82.0" text="%button.logout" />
                   <Button mnemonicParsing="false" onAction="#exit" prefHeight="26.0" minWidth="46.0" text="%button.exit" />
                   <Hyperlink onAction="#switchLanguage" text="%language.switch" />

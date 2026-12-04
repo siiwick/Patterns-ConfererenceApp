@@ -19,16 +19,11 @@
         </font>
     </Label>
     <TableView fx:id="registrationTable"></TableView>
-    <HBox alignment="CENTER" spacing="20.0">
-        <Label text="%participant.sort.label"></Label>
-        <ComboBox fx:id="sortBox">
-        </ComboBox>
-    </HBox>
     <VBox spacing="40.0" alignment="BOTTOM_CENTER">
         <padding>
         <Insets top="40.0" />
         </padding>
         <Button text="%participant.unregister" onAction="#unregister"></Button>
-        <Label fx:id="feedbackLabel" text="placeholder so i can see how it looks"></Label>
+        <Label fx:id="feedbackLabel" ></Label>
     </VBox>
 </VBox>
