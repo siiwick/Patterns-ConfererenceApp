@@ -8,6 +8,10 @@ import patterns.lia.db.DatabaseInitializer;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.utilities.LanguageManager;
 
+/**
+ * JavaFX entry point: creates the database on first run, then opens the login screen
+ * in the current language.
+ */
 public class App extends Application {
 
     @Override
