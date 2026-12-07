@@ -23,7 +23,7 @@
         <padding>
         <Insets top="40.0" />
         </padding>
-        <Button text="%participant.unregister"></Button>
+        <Button text="%participant.unregister" onAction="#unregister"></Button>
         <Label fx:id="feedbackLabel"></Label>
     </VBox>
 </VBox>
