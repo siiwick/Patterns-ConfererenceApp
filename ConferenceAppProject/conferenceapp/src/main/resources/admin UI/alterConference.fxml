@@ -16,7 +16,7 @@
 <?import javafx.scene.text.Font?>
 
 
-<VBox alignment="CENTER"  spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="patterns.lia.controller.AlterConferenceConroller">
+<VBox alignment="CENTER"  stylesheets="@../style.css" spacing="20.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="patterns.lia.controller.AlterConferenceConroller">
     <Label fx:id="titleLabel">
         <font>
             <Font name="Franklin Gothic Medium Cond" size="24.0" />

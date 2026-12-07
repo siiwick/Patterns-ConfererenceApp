@@ -111,6 +111,22 @@ public class RegistrationDAOTest {
         List<Conference> conferencesRegistered=regDao.getConferencesRegistered(user);
         assertEquals(conferencesRegistered.size(),0);
     }
+    @Test
+    void getAllConferencesWaitlistedIncludesPosition(){
+        User confirmedUser=new User(1,"John Doe","johndoe@gmail.com",22,Role.PARTICIPANT,null);
+        User waitlistedUser=new User(2,"Jane Doe","janedoe@gmail.com",34,Role.PARTICIPANT,null);
+        Conference conference=new Conference(1, "AnyConference", 1, LocalDateTime.now().plusDays(3), LocalDateTime.now().plusDays(6), "AnyVenue");
+        userDao.create(confirmedUser,"hashedPassword");
+        userDao.create(waitlistedUser,"hashedPassword");
+        confDao.insertConference(conference);
+        regDao.register(confirmedUser,conference);
+        regDao.register(waitlistedUser,conference);
+
+        List<Conference> waitlistedConferences=regDao.getConferencesWaitlisted(waitlistedUser);
+
+        assertEquals(1,waitlistedConferences.size());
+        assertEquals(1,waitlistedConferences.get(0).getWaitlistPosition());
+    }
     //Correct status
     @Test 
     void registrationConfirmed(){

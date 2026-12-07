@@ -11,10 +11,8 @@ import patterns.lia.db.DatabaseInitializer;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.model.Conference;
 import patterns.lia.model.User;
-import patterns.lia.model.enums.Role;
 import patterns.lia.service.AuthService;
 import patterns.lia.service.ConferenceService;
-import patterns.lia.service.UserService;
 
 public class ConferenceServiceTest {
     ConferenceService service;

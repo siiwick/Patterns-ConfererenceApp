@@ -149,15 +149,19 @@ public class RegistrationDAO {
     //returns a list of all conferences a user has been waitlisted for
     public List<Conference> getConferencesWaitlisted(User user){
         String getWaitlisted="""
-                                SELECT * FROM conferences
-                                WHERE conference_id IN (
-                                        SELECT conference_id FROM registrations WHERE user_id=? AND status='WAITLISTED')""";
+                                SELECT c.*, r.waitlist_position
+                                FROM conferences c
+                                JOIN registrations r ON r.conference_id = c.conference_id
+                                WHERE r.user_id=? AND r.status='WAITLISTED'
+                                ORDER BY r.waitlist_position""";
         try (Connection connection = dbm.getConnection(); PreparedStatement statement = connection.prepareStatement(getWaitlisted)) {
             List<Conference> conferencesRegistered=new ArrayList<>();
             statement.setLong(1,user.getId());
             ResultSet results=statement.executeQuery();
             while(results.next()){
-                conferencesRegistered.add(new Conference(results.getInt("conference_id"),results.getString("title"),results.getInt("capacity"),DateTimeUtil.parse(results.getString("start_datetime")),DateTimeUtil.parse(results.getString("end_datetime")),results.getString("venue")));
+                Conference conference = new Conference(results.getInt("conference_id"),results.getString("title"),results.getInt("capacity"),DateTimeUtil.parse(results.getString("start_datetime")),DateTimeUtil.parse(results.getString("end_datetime")),results.getString("venue"));
+                conference.setWaitlistPosition(results.getInt("waitlist_position"));
+                conferencesRegistered.add(conference);
             }
             return conferencesRegistered;
         }catch (SQLException e) {

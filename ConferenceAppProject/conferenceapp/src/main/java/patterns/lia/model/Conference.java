@@ -18,6 +18,7 @@ public class Conference {
     private LocalDateTime startTime;
     private LocalDateTime endTime;
     private String venue;
+    private Integer waitlistPosition;
     public Conference(int conferenceId, String title, int capacity, LocalDateTime startTime,LocalDateTime endTime, String venue) {
         this.conferenceId = new SimpleIntegerProperty(conferenceId);
         this.title = new SimpleStringProperty(title);
@@ -46,6 +47,9 @@ public class Conference {
     public String getVenue() {
         return venue;
     }
+    public Integer getWaitlistPosition() {
+        return waitlistPosition;
+    }
     public void setConferenceId(int conferenceId) {
         this.conferenceId = new SimpleIntegerProperty(conferenceId);
     }
@@ -63,6 +67,9 @@ public class Conference {
     }
     public void setVenue(String venue) {
         this.venue = venue;
+    }
+    public void setWaitlistPosition(Integer waitlistPosition) {
+        this.waitlistPosition = waitlistPosition;
     }
     @Override
     public String toString() {

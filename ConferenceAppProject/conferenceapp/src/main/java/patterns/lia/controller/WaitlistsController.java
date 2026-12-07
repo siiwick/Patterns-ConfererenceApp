@@ -5,7 +5,9 @@ import java.util.ResourceBundle;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.cell.PropertyValueFactory;
 import patterns.lia.db.DatabaseManager;
 import patterns.lia.model.Conference;
 import patterns.lia.model.User;
@@ -31,6 +33,10 @@ public class WaitlistsController {
         List<Conference> conferences=service.getConferencesWaitlisted(user);
         if(conferences!=null){
             BuildTable.buildTable(conferences, waitlistsTable, resources);
+            TableColumn<Conference, Integer> positionColumn = new TableColumn<>(resources.getString("column.position"));
+            positionColumn.setMinWidth(100);
+            positionColumn.setCellValueFactory(new PropertyValueFactory<>("waitlistPosition"));
+            waitlistsTable.getColumns().add(positionColumn);
         }
         else feedbackLabel.setText(resources.getString("error.database"));
     }
