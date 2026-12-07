@@ -71,6 +71,11 @@ public class RegistrationDAO {
         } catch (SQLException e) {
             DBLogger.log("Failed to delete registration: " + e);
         }
+        List<User> waitlist=getWaitlist(conf);
+        if(waitlist.size()>0){
+            unregister(waitlist.get(0), conf);
+            register(waitlist.get(0), conf);
+        }
     }
     //returns a registration from the database by id
     public Registration getRegistrationById(long id){
